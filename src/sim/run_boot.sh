@@ -2,7 +2,7 @@
 # Builds the verilator model of sim_top.v (the machine of rtl/sv2v = the files of archie.prj, plus the
 # karabas parts rtl/karabas) and runs sim_archie with the given arguments (see sim_archie.cpp).
 # The build goes to src/sim/build. The ROM: --rom FILE, default $ARCHIE_ROM or
-# ~/Downloads/karabas-sd-archie/archie/riscos.rom (the user's RISC OS 3.11, never in the repo).
+# ~/Documents/Projects/Retrocomp/ZX-Spectrum/karabas-files/karabas-sd-archie/archie/riscos.rom (the user's RISC OS 3.11, never in the repo).
 #   ./run_boot.sh --ms 200 --ppm build/frame --every 10
 set -e
 cd "$(dirname "$0")"
@@ -26,7 +26,7 @@ if [ ! -x $STAMP ] || [ -n "$(cd $SRC && find $PRJ $KG sim/sim_archie.cpp sim/ru
 		--exe $PWD/sim/sim_archie.cpp -o V$TOP > sim/build/verilator.log 2>&1) || { tail -30 build/verilator.log; exit 1; }
 	make -s -j8 -C build/$OBJ -f V$TOP.mk > build/make.log 2>&1 || { tail -30 build/make.log; exit 1; }
 fi
-ROM=${ARCHIE_ROM:-$HOME/Downloads/karabas-sd-archie/archie/riscos.rom}
+ROM=${ARCHIE_ROM:-$HOME/Documents/Projects/Retrocomp/ZX-Spectrum/karabas-files/karabas-sd-archie/archie/riscos.rom}
 HAVE_ROM=
 for a in "$@"; do [ "$a" = "--rom" ] && HAVE_ROM=1; done
 echo "JOB-STAGE: sim"
